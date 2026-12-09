@@ -461,3 +461,12 @@ function authorizeAll() {
   ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
   Logger.log('all scopes granted');
 }
+
+// 長い本文（日本語の下書きなど）を POST で受け取る。処理は doGet と同じ。
+function doPost(e) {
+  const p = Object.assign({}, (e && e.parameter) || {});
+  if (e && e.postData && e.postData.type === 'application/json') {
+    Object.assign(p, JSON.parse(e.postData.contents || '{}'));
+  }
+  return doGet({ parameter: p });
+}
